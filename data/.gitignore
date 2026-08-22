@@ -1,0 +1,6 @@
+*.pos
+*.nav
+*.txt
+
+# 原始 RINEX/IMU 二进制数据，体积大，不纳入版本控制
+ChongQingData/

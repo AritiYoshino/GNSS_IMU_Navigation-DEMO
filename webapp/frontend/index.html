@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NAV·SIM — GNSS/INS 组合导航仿真平台</title>
+  <link rel="stylesheet" href="vendor/cesium/Build/Widgets/widgets.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="vendor/vue.global.prod.js"></script>
+  <script src="vendor/vue-router.global.prod.js"></script>
+  <script src="vendor/vue-demi.iife.js"></script>
+  <script src="vendor/pinia.iife.prod.js"></script>
+  <script src="vendor/echarts.min.js"></script>
+  <script>
+    // Cesium 的 Workers / Assets / Widgets 都相对此目录解析
+    window.CESIUM_BASE_URL = "vendor/cesium/Build/";
+  </script>
+  <script src="vendor/cesium/Build/Cesium.js"></script>
+
+  <script src="js/api.js"></script>
+  <script src="js/stores.js"></script>
+  <script src="js/components/MetricCards.js"></script>
+  <script src="js/components/TimeSlider.js"></script>
+  <script src="js/components/RunPanel.js"></script>
+  <script src="js/components/MapPage.js"></script>
+  <script src="js/components/ChartsPage.js"></script>
+  <script src="js/components/AppShell.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

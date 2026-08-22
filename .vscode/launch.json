@@ -1,0 +1,89 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Qt Desktop navdesk (MSVC)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/out/qt-msvc-debug/bin/navdesk.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "E:\\QT6\\6.8.3\\msvc2022_64\\bin;E:\\VS\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64;${env:PATH}"
+        },
+        {
+          "name": "QTFRAMEWORK_BYPASS_LICENSE_CHECK",
+          "value": "1"
+        }
+      ],
+      "preLaunchTask": "Qt Desktop Build (Debug)",
+      "visualizerFile": "c:\\Users\\CLIENTS\\AppData\\Roaming\\Code\\User\\workspaceStorage\\8516ccb52928682e9c1cb7dd82d7f7de\\tonka3000.qtvsctools\\qt.natvis.xml"
+    },
+    {
+      "name": "C++ 解算程序 (gdb)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/out/mingw-debug/bin/navsim.exe",
+      "args": [
+        "--imu",
+        "ADIS16460",
+        "--mode",
+        "ekf",
+        "--out",
+        "results_debug"
+      ],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      ],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
+      "preLaunchTask": "C++ 编译(Debug)",
+      "visualizerFile": "c:\\Users\\CLIENTS\\AppData\\Roaming\\Code\\User\\workspaceStorage\\8516ccb52928682e9c1cb7dd82d7f7de\\tonka3000.qtvsctools\\qt.natvis.xml"
+    },
+    {
+      "name": "Python 后端",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/webapp/backend/server.py",
+      "args": [
+        "--port",
+        "8000"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "浏览器前端 (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:8000",
+      "webRoot": "${workspaceFolder}/webapp/frontend",
+      "runtimeExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    },
+    {
+      "name": "浏览器前端 (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:8000",
+      "webRoot": "${workspaceFolder}/webapp/frontend",
+      "runtimeExecutable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "前后端一键调试 (后端 + Chrome)",
+      "configurations": ["浏览器前端 (Chrome)"],
+      "preLaunchTask": "启动后端(后台)"
+    }
+  ]
+}

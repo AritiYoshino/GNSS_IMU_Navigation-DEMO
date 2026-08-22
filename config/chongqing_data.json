@@ -1,0 +1,27 @@
+{
+  "gnss_pos": "data/ChongQingData/20240417_143143_gga.txt",
+  "gnss_format": "gga",
+  "gnss_time_offset_s": 259230.143,
+  "engine": {
+    "gnss_update_interval_s": 1.0,
+    "use_gnss_vel": false,
+    "min_pos_std_m": 3.0,
+    "gate_nis_pos": 1000000.0,
+    "gate_nis_vel": 1000000.0
+  },
+  "imus": [
+    {
+      "name": "AlgoT1-3",
+      "dir": "data/ChongQingData",
+      "imu_path": "data/ChongQingData/20240417_143143.algoimua",
+      "imu_format": "algo_imu",
+      "gnss_reference_for_error": true,
+      "lever_arm": [0.13, 0.85, -1.06],
+      "arw_deg_sqrthr": 0.3,
+      "vrw_m_s_sqrthr": 0.3,
+      "gyro_bias_std_deg_hr": 30.0,
+      "accel_bias_std_mgal": 1000.0,
+      "corr_time_hr": 1.0
+    }
+  ]
+}

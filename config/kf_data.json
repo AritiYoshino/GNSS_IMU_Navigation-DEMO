@@ -1,0 +1,18 @@
+{
+  "gnss_pos": "data/KF_data/GNSS-RTK.txt",
+  "engine": {
+    "gnss_update_interval_s": 1.0
+  },
+  "imus": [
+    {
+      "name": "Leador-A15",
+      "dir": "data/KF_data",
+      "lever_arm": [0.136, -0.301, -0.184],
+      "arw_deg_sqrthr": 0.003,
+      "vrw_m_s_sqrthr": 0.03,
+      "gyro_bias_std_deg_hr": 0.027,
+      "accel_bias_std_mgal": 15.0,
+      "corr_time_hr": 4.0
+    }
+  ]
+}

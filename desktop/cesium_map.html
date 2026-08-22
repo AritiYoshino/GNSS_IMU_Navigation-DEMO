@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="vendor/cesium/Build/Widgets/widgets.css">
+  <style>
+    html,body,#cesiumContainer { width:100%; height:100%; margin:0; overflow:hidden; background:#101820; }
+    #layers { position:absolute; right:12px; bottom:30px; z-index:5; padding:9px 11px; color:#edf3f7;
+      background:rgba(255,255,255,.95); color:#263238; border:1px solid #b8c1c7; border-radius:4px;
+      font:12px Segoe UI,sans-serif; box-shadow:0 2px 8px #0003; }
+    #layers label { display:block; margin:4px 0; white-space:nowrap; }
+    #layers input { vertical-align:middle; accent-color:#28b8d1; }
+    #layers select { width:160px; margin-top:4px; padding:3px; color:#eef3f7; background:#25333e; border:1px solid #71818d; }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <div id="layers">
+    <label><input id="truth" type="checkbox" checked> 真值轨迹</label>
+    <label><input id="gnss" type="checkbox" checked> GNSS 采样点</label>
+    <label><input id="ekf" type="checkbox" checked> 松组合 EKF</label>
+    <label><input id="track" type="checkbox" checked> 当前导航轨迹</label>
+    <label><input id="follow" type="checkbox"> 跟随导航</label>
+    <select id="base"><option value="esri">Esri 卫星影像</option><option value="osm">OpenStreetMap 街道</option></select>
+  </div>
+  <script>window.CESIUM_BASE_URL = "vendor/cesium/Build/";</script>
+  <script src="vendor/cesium/Build/Cesium.js"></script>
+  <script>
+    const data = __NAVSIM_DATA__;
+    const viewer = new Cesium.Viewer("cesiumContainer", {animation:false,timeline:false,baseLayerPicker:false,
+      geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,
+      terrainProvider:new Cesium.EllipsoidTerrainProvider()});
+    const imagery = viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+      url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      credit:"Imagery © Esri, Maxar, Earthstar Geographics"}));
+    let street = null;
+    const makeLine = (points, color, width, name) => {
+      if (!points || points.length < 2) return null;
+      return viewer.entities.add({name,polyline:{positions:points.map(p=>Cesium.Cartesian3.fromDegrees(p[0],p[1],0)),
+        width,material:new Cesium.PolylineGlowMaterialProperty({glowPower:.08,color})}});
+    };
+    const truth = makeLine(data.truth,Cesium.Color.ORANGE,2,"真值轨迹");
+    const gnss = makeLine(data.gnss,Cesium.Color.CYAN,2,"GNSS 采样点");
+    const ekf = makeLine(data.ekf,Cesium.Color.LIME,2,"松组合 EKF");
+    let track = makeLine(data.track,Cesium.Color.RED,3,"当前导航轨迹");
+    let marker = null;
+    if (track) marker = viewer.entities.add({name:"Current position",position:Cesium.Cartesian3.fromDegrees(0,0,0),
+      point:{pixelSize:9,color:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:2}});
+    const setVisible = (id,entity) => document.getElementById(id).onchange=e=>{if(entity)entity.show=e.target.checked;};
+    setVisible("truth",truth); setVisible("gnss",gnss); setVisible("ekf",ekf); setVisible("track",track);
+    document.getElementById("base").onchange=e=>{
+      if(e.target.value === "osm") {
+        if(!street) street=viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",credit:"© OpenStreetMap contributors"}));
+        imagery.show=false; street.show=true;
+      } else { imagery.show=true; if(street)street.show=false; }
+    };
+    const all = [].concat(data.truth||[],data.ekf||[],data.track||[]);
+    if(all.length) viewer.camera.flyToBoundingSphere(Cesium.BoundingSphere.fromPoints(all.map(p=>Cesium.Cartesian3.fromDegrees(p[0],p[1],0))),
+      {duration:0.1,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-35),0)});
+    window.navsimSetCurrent = i => {
+      if(!marker || !data.track || !data.track.length) return;
+      const p=data.track[Math.max(0,Math.min(i||0,data.track.length-1))];
+      marker.position=Cesium.Cartesian3.fromDegrees(p[0],p[1],0);
+      if(document.getElementById("follow").checked) viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(p[0],p[1],1200),orientation:{heading:0,pitch:Cesium.Math.toRadians(-75),roll:0}});
+    };
+    window.navsimSetCurrent(data.current||0);
+    window.navsimSetTrack = (points, current) => {
+      data.track = points || [];
+      if(track) viewer.entities.remove(track);
+      track = makeLine(data.track,Cesium.Color.RED,3,"当前导航轨迹");
+      if(!marker && track) marker = viewer.entities.add({name:"Current position",position:Cesium.Cartesian3.fromDegrees(0,0,0),
+        point:{pixelSize:9,color:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:2}});
+      window.navsimSetCurrent(current || 0);
+    };
+  </script>
+</body>
+</html>

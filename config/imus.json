@@ -1,0 +1,50 @@
+{
+  "gnss_pos": "data/GNSS RTK/GNSS_RTK.pos/GNSS_RTK.pos",
+  "engine": {
+    "gnss_update_interval_s": 1.0
+  },
+  "imus": [
+    {
+      "name": "ICM20602",
+      "dir": "data/ICM20602/ICM20602/ICM20602",
+      "lever_arm": [-0.073, 0.302, 0.087],
+      "arw_deg_sqrthr": 0.2,
+      "vrw_m_s_sqrthr": 0.2,
+      "gyro_bias_std_deg_hr": 200,
+      "accel_bias_std_mgal": 1000,
+      "corr_time_hr": 1.0
+    },
+    {
+      "name": "ADIS16460",
+      "dir": "data/ADIS16460/ADIS16460/ADIS16460",
+      "lever_arm": [0.045, 0.46, -0.238],
+      "arw_deg_sqrthr": 0.2,
+      "vrw_m_s_sqrthr": 0.1,
+      "gyro_bias_std_deg_hr": 20,
+      "accel_bias_std_mgal": 100,
+      "corr_time_hr": 1.0,
+      "initial_gyro_bias_deg_s": [0.3643254615550518, 0.034777365943476586, 0.03783591010034054],
+      "initial_accel_bias_ms2": [-0.004886953606011288, -0.011277836807006666, 0.05692900957241959]
+    },
+    {
+      "name": "ADIS16465",
+      "dir": "data/ADIS16465/ADIS16465/ADIS16465",
+      "lever_arm": [-0.073, 0.302, 0.087],
+      "arw_deg_sqrthr": 0.1,
+      "vrw_m_s_sqrthr": 0.1,
+      "gyro_bias_std_deg_hr": 25,
+      "accel_bias_std_mgal": 200,
+      "corr_time_hr": 1.0
+    },
+    {
+      "name": "i300",
+      "dir": "data/i300/i300/i300",
+      "lever_arm": [-0.075, 0.46, -0.218],
+      "arw_deg_sqrthr": 0.2,
+      "vrw_m_s_sqrthr": 0.2,
+      "gyro_bias_std_deg_hr": 15,
+      "accel_bias_std_mgal": 150,
+      "corr_time_hr": 1.0
+    }
+  ]
+}

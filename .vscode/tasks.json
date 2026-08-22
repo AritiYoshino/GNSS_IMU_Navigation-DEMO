@@ -1,0 +1,72 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Qt Desktop Build (Debug)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/out/qt-msvc-debug",
+        "--config",
+        "Debug",
+        "--target",
+        "navdesk"
+      ],
+      "options": {
+        "env": {
+          "PATH": "E:\\QT6\\6.8.3\\msvc2022_64\\bin;E:\\VS\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64;${env:PATH}",
+          "QTFRAMEWORK_BYPASS_LICENSE_CHECK": "1"
+        }
+      },
+      "problemMatcher": "$msCompile",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "C++ 编译(Debug)",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "D:\\Navigation\\build_debug.bat"],
+      "problemMatcher": "$gcc",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "C++ 编译(Release)",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "D:\\Navigation\\build.bat"],
+      "problemMatcher": "$gcc",
+      "group": "build"
+    },
+    {
+      "label": "启动后端(后台)",
+      "type": "shell",
+      "command": "python webapp/backend/server.py --port 8000",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": [
+          {
+            "regexp": ".",
+            "message": 1
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "serving at",
+          "endsPattern": "serving at"
+        }
+      }
+    }
+  ]
+}

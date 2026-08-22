@@ -1,0 +1,13 @@
+/build/
+/build-desktop/
+/build-qt/
+/out/
+/results/
+/results_debug/
+third_party/eigen/
+third_party/nlohmann/
+/.tools/
+
+# Python
+__pycache__/
+*.pyc

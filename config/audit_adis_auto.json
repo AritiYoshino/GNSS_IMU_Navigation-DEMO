@@ -1,0 +1,10 @@
+{
+  "gnss_pos": "data/GNSS RTK/GNSS_RTK.pos/GNSS_RTK.pos",
+  "imus": [{
+    "name": "ADIS16460",
+    "dir": "data/ADIS16460/ADIS16460/ADIS16460",
+    "lever_arm": [0.045, 0.46, -0.238],
+    "arw_deg_sqrthr": 0.2, "vrw_m_s_sqrthr": 0.1,
+    "gyro_bias_std_deg_hr": 20, "accel_bias_std_mgal": 100, "corr_time_hr": 1.0
+  }]
+}

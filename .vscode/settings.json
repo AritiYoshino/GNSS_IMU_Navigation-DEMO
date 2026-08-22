@@ -1,0 +1,28 @@
+{
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.intelliSenseMode": "windows-msvc-x64",
+  "C_Cpp.default.compilerPath": "E:\\VS\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/src",
+    "${workspaceFolder}/third_party/eigen",
+    "${workspaceFolder}/third_party/nlohmann",
+    "E:/QT6/6.8.3/msvc2022_64/include",
+    "E:/QT6/6.8.3/msvc2022_64/include/QtCore",
+    "E:/QT6/6.8.3/msvc2022_64/include/QtConcurrent",
+    "E:/QT6/6.8.3/msvc2022_64/include/QtGui",
+    "E:/QT6/6.8.3/msvc2022_64/include/QtWidgets",
+    "E:/QT6/6.8.3/msvc2022_64/include/QtCharts",
+    "E:/QT6/6.8.3/msvc2022_64/include/QtWebEngineCore",
+    "E:/QT6/6.8.3/msvc2022_64/include/QtWebEngineWidgets"
+  ],
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.configureSettings": {
+    "CMAKE_PREFIX_PATH": "E:/QT6/6.8.3/msvc2022_64",
+    "Qt6_DIR": "E:/QT6/6.8.3/msvc2022_64/lib/cmake/Qt6"
+  },
+  "files.associations": {
+    "*.hpp": "cpp"
+  }
+}

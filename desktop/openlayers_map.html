@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="vendor/openlayers/ol.css">
+  <style>
+    html,body,#map { width:100%; height:100%; margin:0; overflow:hidden; background:#1b252d; }
+    #toolbar { position:absolute; z-index:2; right:12px; bottom:30px; padding:9px 11px; color:#edf3f7;
+      background:rgba(255,255,255,.95); color:#263238; border:1px solid #b8c1c7; border-radius:4px;
+      font:12px Segoe UI, sans-serif; box-shadow:0 2px 8px #0003; }
+    #toolbar label { display:block; margin:4px 0; white-space:nowrap; }
+    #toolbar input { vertical-align:middle; accent-color:#28b8d1; }
+    #toolbar select { margin-top:4px; width:160px; background:#25333e; color:#eef3f7; border:1px solid #71818d; padding:3px; }
+    .ol-zoom { left:auto; right:12px; }
+    .ol-attribution { font-size:10px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="toolbar">
+    <label><input id="truth" type="checkbox" checked> 真值轨迹</label>
+    <label><input id="gnss" type="checkbox" checked> GNSS 采样点</label>
+    <label><input id="ekf" type="checkbox" checked> 松组合 EKF</label>
+    <label><input id="track" type="checkbox" checked> 当前导航轨迹</label>
+    <label><input id="follow" type="checkbox"> 跟随导航</label>
+    <select id="base">
+      <option value="satellite">Esri 卫星影像</option>
+      <option value="street">OpenStreetMap 街道</option>
+    </select>
+  </div>
+  <script src="vendor/openlayers/ol.js"></script>
+  <script>
+    const data = __NAVSIM_DATA__;
+    const projected = points => (points || []).map(p => ol.proj.fromLonLat([p[0], p[1]]));
+    const imagery = new ol.layer.Tile({source:new ol.source.XYZ({
+      url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      attributions:"Imagery © Esri, Maxar, Earthstar Geographics"
+    })});
+    const street = new ol.layer.Tile({visible:false,source:new ol.source.XYZ({
+      url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      attributions:"© OpenStreetMap contributors"
+    })});
+    const makeTrack = (points, color, width, name) => new ol.layer.Vector({source:new ol.source.Vector({
+      features:points.length > 1 ? [new ol.Feature({name,geometry:new ol.geom.LineString(projected(points))})] : []
+    }),style:new ol.style.Style({stroke:new ol.style.Stroke({color,width})})});
+    const truthLayer = makeTrack(data.truth || [], "#ff8f00", 2, "真值轨迹");
+    const gnssLayer = makeTrack(data.gnss || [], "#00a6d6", 2, "GNSS 采样点");
+    const ekfLayer = makeTrack(data.ekf || [], "#27ae60", 2, "松组合 EKF");
+    const trackLayer = makeTrack(data.track || [], "#e74c3c", 3, "当前导航轨迹");
+    const setLine = (layer, points, name) => {
+      const source = layer.getSource(); source.clear();
+      if (points && points.length > 1) source.addFeature(new ol.Feature({name,geometry:new ol.geom.LineString(projected(points))}));
+    };
+    const marker = new ol.Feature({geometry:new ol.geom.Point([0,0])});
+    const markerLayer = new ol.layer.Vector({source:new ol.source.Vector({features:[marker]}),style:new ol.style.Style({
+      image:new ol.style.Circle({radius:6,fill:new ol.style.Fill({color:"#fff"}),stroke:new ol.style.Stroke({color:"#111",width:2})})
+    })});
+    const map = new ol.Map({target:"map",layers:[imagery,street,truthLayer,gnssLayer,ekfLayer,trackLayer,markerLayer],
+      view:new ol.View({center:[0,0],zoom:2})});
+    const all = [].concat(data.truth || [], data.ekf || [], data.track || []);
+    if (all.length) map.getView().fit(ol.extent.boundingExtent(projected(all)), {padding:[70,220,70,70],duration:0,maxZoom:18});
+    document.getElementById("truth").onchange = e => truthLayer.setVisible(e.target.checked);
+    document.getElementById("gnss").onchange = e => gnssLayer.setVisible(e.target.checked);
+    document.getElementById("ekf").onchange = e => ekfLayer.setVisible(e.target.checked);
+    document.getElementById("track").onchange = e => trackLayer.setVisible(e.target.checked);
+    document.getElementById("base").onchange = e => { const satellite=e.target.value==="satellite"; imagery.setVisible(satellite); street.setVisible(!satellite); };
+    window.navsimSetCurrent = i => {
+      const p = (data.track || [])[Math.max(0, Math.min(i || 0, (data.track || []).length-1))];
+      if (p) marker.getGeometry().setCoordinates(ol.proj.fromLonLat([p[0],p[1]]));
+      if (p && document.getElementById("follow").checked) map.getView().setCenter(ol.proj.fromLonLat([p[0],p[1]]));
+    };
+    window.navsimSetCurrent(data.current || 0);
+    window.navsimSetTrack = (points, current) => {
+      data.track = points || [];
+      setLine(trackLayer, data.track, "当前导航轨迹");
+      window.navsimSetCurrent(current || 0);
+    };
+  </script>
+</body>
+</html>
